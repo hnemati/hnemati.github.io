@@ -8,7 +8,7 @@
     },
     {
         "text": "Security protocol implementations often involve components written in different languages. Traditional verification struggles with this heterogeneity. We introduce a new symbolic framework that enables sound, parallel composition across multiple languages and attacker models without relying on transations between incompatible base types like bitstrings and abstract terms.\n Read more about our work here https://arxiv.org/abs/2504.06833, and check out our toolchain https://github.com/FMSecure/CryptoBAP",
-        "image": "https://raw.githubusercontent.com/hnemati/hnemati.github.io/02c4a4d7a06d9bbfd42336345c4741758ac81421/img/cryptobap-parallel.png",
+        "image": "img/cryptobap-parallel.png",
         "timestamp": "2025-05-17T13:30:00Z",
         "linkedin": "",
         "kind": "research"
@@ -36,7 +36,7 @@
     },
     {
         "text": "If you are into microarchitectural attacks, check out our recent arXiv paper. To summarize, we show that the devil is in the 'micro' details!\n We analyzed the microcode of Intel processors and showed the root cause of many Spectre attacks. We found out that some of the known variants are indeed misclassified.\n\n More details and experiments on other x86 processors are hopefully coming soon in the paper's conference version: https://arxiv.org/abs/2501.12890",
-        "image": "https://raw.githubusercontent.com/hnemati/hnemati.github.io/refs/heads/master/img/uspectre-img.jpeg",
+        "image": "img/uspectre-img.jpeg",
         "timestamp": "2025-01-26T10:00:00Z",
         "linkedin": "",
         "kind": "research"
