@@ -1,6 +1,18 @@
 % This file was created with JabRef 2.10.
 % Encoding: UTF-8
 
+@InProceedings{moreno2027leakagecontracts,
+	Title                    = {Automated Template-free Synthesis of Instruction-Centric Leakage Contracts for Black-Box CPUs},
+	Author                   = {Elvira Moreno and Tiziano Marinaro and Ryan Williams and Marco Patrignani and Roberto Guanciale and Hamed Nemati and Marco Guarnieri},
+	booktitle                = {40th {IEEE} Computer Security Foundations Symposium ({CSF} 2027), Tokyo, Japan, September 13--17, 2027},
+	Year                     = {2027},
+	eprint                   = {2607.15118},
+	Url                      = {https://arxiv.org/abs/2607.15118},
+	archivePrefix            = {arXiv},
+	primaryClass             = {cs.CR},
+	Abstract                 = {Side-channel attacks pose a significant security threat for modern computing platforms, because they exploit subtle discrepancies in CPU behaviors to leak sensitive information. To model the information leaked by a CPU via microarchitectural side-channels, recent work proposed leakage contracts: an ISA-level security abstraction that provides the foundations for secure CPU programming. Unfortunately, due to the complexity of current microarchitectures, devising a leakage contract for a CPU requires extensive manual effort and thus modern CPUs lack dedicated leakage contracts. We present a methodology to extract instruction-centric leakage contracts for major CPU architectures with minimal manual intervention. We implemented this technique in malcos, the first template-free tool that automates the synthesis of leakage contracts for black-box CPUs. We evaluate malcos on x86 and ARM CPUs, and show that the contracts it synthesizes are precise and sound with respect to all leaks observed during synthesis. Our results demonstrate that learning leakage contracts from black-box CPUs is feasible.}
+}
+
 @InProceedings{protean25,
 	author                   = {Nicholas Mosier and Hamed Nemati and John C. Mitchell and Caroline Trippel},
 	title                    = {{Protean}: A Programmable Spectre Defense},
