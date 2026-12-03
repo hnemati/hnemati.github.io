@@ -190,8 +190,33 @@
 
   window.Publications = { cardHtml: cardHtml, bindFoldouts: bindFoldouts };
 
+  /* The front page shows recent work only and links to publications.html for
+     the rest, which sets no attributes and renders everything. "Last N years"
+     means the N most recent years that actually have entries, so a gap year
+     does not silently shrink the list; data-min then keeps pulling in older
+     years until at least that many papers are shown, so a quiet year cannot
+     leave the section looking empty. */
+  function windowed(entries, list) {
+    var n = parseInt(list.getAttribute("data-years"), 10);
+    if (!(n > 0)) return entries;
+    var min = parseInt(list.getAttribute("data-min"), 10) || 0;
+    var byYear = {};
+    entries.forEach(function (e) {
+      var y = e.fields.year || "Other";
+      (byYear[y] = byYear[y] || []).push(e);
+    });
+    var years = Object.keys(byYear).sort(function (a, b) { return b - a; });
+    var kept = [];
+    for (var i = 0; i < years.length; i++) {
+      if (i >= n && kept.length >= min) break;
+      kept = kept.concat(byYear[years[i]]);
+    }
+    return kept;
+  }
+
   function render(entries) {
     var list = document.getElementById("pub-list");
+    entries = windowed(entries, list);
     var byYear = {};
     entries.forEach(function (e) {
       var y = e.fields.year || "Other";

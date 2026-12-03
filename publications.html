@@ -2,15 +2,60 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Publications — Hamed Nemati</title>
-  <link rel="canonical" href="https://hnemati.github.io/#publications">
-  <meta name="robots" content="noindex">
-  <meta http-equiv="refresh" content="0; url=index.html#publications">
-  <script>location.replace("index.html#publications" + location.search);</script>
+  <meta name="description" content="Complete list of publications by Hamed Nemati, Assistant Professor at KTH Royal Institute of Technology.">
   <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style/main.css">
+  <!-- Only the bibliography scripts: this page has no news or scroll-spy. -->
+  <script src="js/bibtex.js"></script>
+  <script src="js/publications.js"></script>
 </head>
 <body>
-  <p>This page has moved. Continue to
-     <a href="index.html#publications">Publications</a>.</p>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">Hamed Nemati</a>
+    <nav class="site-nav">
+      <a href="index.html#about">About</a>
+      <a href="publications.html" class="active">Publications</a>
+      <a href="index.html#teaching">Teaching</a>
+      <a href="index.html#news">News</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container" id="top">
+
+  <section class="section" id="publications">
+    <div class="section-head">
+      <h2>Publications</h2>
+      <div class="ext-links">
+        <a class="icon-btn" href="https://dblp.org/pid/127/4008.html" target="_blank" rel="noopener">
+          <img class="dblp-icon" src="img/dblp.svg" alt="">
+          DBLP</a>
+        <a class="icon-btn" href="https://scholar.google.com/citations?user=E9nMgpgAAAAJ" target="_blank" rel="noopener">
+          <svg viewBox="0 0 640 512"><path d="M623.1 136.9L522.4 194.5c4.4 12.4 6.8 25.8 6.8 39.7 0 .6 0 1.2 0 1.8l100.3-57.4c8.5-4.9 13.7-13.9 13.7-23.7s-5.2-18.8-13.7-23.7L338.6 4.7c-11.5-6.6-25.7-6.6-37.2 0L13.7 169.3C5.2 174.2 0 183.2 0 193s5.2 18.8 13.7 23.7l288 164.7c11.5 6.6 25.7 6.6 37.2 0l71.6-41c-15.4-2.4-30-7.4-43.3-14.6l-47 26.9L48.4 193 320 37.6l271.6 155.3-45.9 26.2c9.7 8.8 17.6 19.6 23.2 31.7l54.2-31zM160 448c0 8.8 7.2 16 16 16H464c8.8 0 16-7.2 16-16V317.4l-48-27.5V416H208V289.9l-48 27.5V448z"/></svg>
+          Scholar</a>
+      </div>
+    </div>
+    <p class="lead">Everything, newest first. The front page shows only recent work.</p>
+
+    <!-- No data-years here, so publications.js renders the complete list. -->
+    <div id="pub-list"><p class="no-results">Loading publications…</p></div>
+    <a class="more-link" href="index.html">← Back to the main page</a>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    Hamed Nemati · KTH Royal Institute of Technology, Stockholm
+  </div>
+</footer>
+
 </body>
 </html>

@@ -32,8 +32,12 @@ import threading
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = ["index.html", "tools/editor.html"]
-REDIRECTS = {"publications.html": "publications", "teaching.html": "teaching", "blog.html": "news"}
+PAGES = ["index.html", "publications.html", "tools/editor.html"]
+# must match data-years / data-min on index.html's #pub-list
+PUB_YEARS, PUB_MIN = 3, 8
+# publications.html is a real page now (it carries the full list); the other
+# two are still redirect stubs that keep old inbound URLs working.
+REDIRECTS = {"teaching.html": "teaching", "blog.html": "news"}
 
 results = []
 
@@ -130,9 +134,31 @@ def main():
                   console[0][:120] if console else "")
 
         idx = doms["index.html"]
-        check("index.html lists every biblio.bib entry",
-              idx.count('class="pub"') == n_entries,
-              f"{idx.count(chr(34) + 'pub' + chr(34))} shown vs {n_entries} in file")
+        # The front page shows the PUB_YEARS most recent years that have entries,
+        # extended until at least PUB_MIN papers are shown; publications.html
+        # carries the complete list.
+        years = sorted({int(y) for y in re.findall(r"^\s*year\s*=\s*\{(\d{4})\}", bib, re.M | re.I)},
+                       reverse=True)
+        by_year = {y: len(re.findall(r"year\s*=\s*\{%d\}" % y, bib, re.I)) for y in years}
+        expected, used = 0, 0
+        for i, y in enumerate(years):
+            if i >= PUB_YEARS and expected >= PUB_MIN:
+                break
+            expected += by_year[y]; used = i + 1
+        on_index = idx.count('class="pub"')
+        on_full = doms["publications.html"].count('class="pub"')
+        check("index.html shows only recent publications",
+              on_index == expected,
+              str(on_index) + " shown vs " + str(expected) + " expected from " +
+              str(used) + " year(s), " + str(n_entries) + " in file")
+        check("the recent window respects the minimum",
+              on_index >= min(PUB_MIN, n_entries),
+              str(on_index) + " shown, floor " + str(PUB_MIN))
+        check("publications.html lists every biblio.bib entry",
+              on_full == n_entries,
+              str(on_full) + " shown vs " + str(n_entries) + " in file")
+        check("index.html links to the full publication list",
+              'href="publications.html"' in idx)
         # The news section merges the SAFE group feed (kth-safe.github.io), so the
         # rendered count is the local posts plus whatever the group adds that is
         # not already here. The group fetch is additive and fails soft, so on an
@@ -159,6 +185,9 @@ def main():
             txt = (ROOT / page).read_text()
             check(f"{page} redirects to #{anchor}",
                   f"index.html#{anchor}" in txt and "http-equiv=\"refresh\"" in txt)
+        pub_src = (ROOT / "publications.html").read_text()
+        check("publications.html is a real page, not a redirect stub",
+              'http-equiv="refresh"' not in pub_src and "noindex" not in pub_src)
         check("no page still links to the removed positions page",
               not any("positions.html" in d for d in doms.values()))
 
