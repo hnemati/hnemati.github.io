@@ -1,0 +1,18 @@
+# Single-file preview built by tools/build_preview.py
+tools/site_preview.html
+
+# macOS metadata
+.DS_Store
+
+# Local profiling output, not part of the site
+perf.data
+
+# Source archives kept locally, not served by the site
+lablogos.zip
+misc.tar.gz
+
+# Separate repository (git@bitbucket.org:hnemati/gaconfig.git) that happens to
+# sit inside this folder; committing it would leave a stray gitlink here.
+gaconfig/
+# Likewise a separate repository that lives inside this folder.
+test/

@@ -1,97 +1,169 @@
-<!DOCTYPE HTML>
-<html>
-
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <title>Hamed Nemati</title>
-  <meta name="description" content="website description" />
-  <meta name="keywords" content="Hamed Nemati KTH" />
-  <meta http-equiv="content-type" content="text/html; charset=windows-1252" />
-  <link rel="stylesheet" type="text/css" href="style/style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hamed Nemati — KTH Royal Institute of Technology</title>
+  <meta name="description" content="Hamed Nemati — Assistant Professor at KTH Royal Institute of Technology. Systems security, formal methods, machine code analysis. Publications, teaching, news and open positions.">
+  <meta name="keywords" content="Hamed Nemati, KTH, security, formal verification">
   <link rel="icon" type="image/png" href="img/favicon.png">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
-  <script type="text/javascript" src="js/blog.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style/main.css">
+  <script src="js/bibtex.js"></script>
+  <script src="js/publications.js"></script>
+  <script src="js/news.js"></script>
+  <script src="js/site.js"></script>
 </head>
-
 <body>
-  <noscript><iframe id="gacont" onload="gacontSrc()" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  <div id="main">
-    <div id="header">
-      <div id="logo">
-        <div id="logo_text">
-          <!-- class="logo_colour", allows you to change the colour of the text -->
-          <h1> Hamed Nemati</h1>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="#top">Hamed Nemati</a>
+    <nav class="site-nav">
+      <a href="#about" class="active">About</a>
+      <a href="#publications">Publications</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#news">News</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container" id="top">
+
+  <!-- ============================== ABOUT ============================== -->
+  <section class="section" id="about">
+    <div class="card hero">
+      <img class="portrait" src="img/me2.jpg" alt="Portrait of Hamed Nemati">
+      <div class="intro">
+        <h1>Hamed Nemati</h1>
+        <p class="role">Assistant Professor · <a href="https://www.kth.se/profile/hnnemati?l=en">KTH Royal Institute of Technology</a> · <a href="https://wasp-sweden.org/">WASP</a> faculty</p>
+        <div class="social-row">
+          <span class="icon-btn"><span class="email-chip"><img src="img/email.png" alt="email address" height="14"></span></span>
+          <a class="icon-btn" href="https://www.linkedin.com/in/hnnemati" target="_blank" rel="noopener">
+            <svg viewBox="0 0 448 512"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg>
+            LinkedIn</a>
+          <a class="icon-btn" href="https://github.com/hnemati" target="_blank" rel="noopener">
+            <svg viewBox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8z"/></svg>
+            GitHub</a>
+          <a class="icon-btn" href="https://scholar.google.com/citations?user=E9nMgpgAAAAJ" target="_blank" rel="noopener">
+            <svg viewBox="0 0 640 512"><path d="M623.1 136.9L522.4 194.5c4.4 12.4 6.8 25.8 6.8 39.7 0 .6 0 1.2 0 1.8l100.3-57.4c8.5-4.9 13.7-13.9 13.7-23.7s-5.2-18.8-13.7-23.7L338.6 4.7c-11.5-6.6-25.7-6.6-37.2 0L13.7 169.3C5.2 174.2 0 183.2 0 193s5.2 18.8 13.7 23.7l288 164.7c11.5 6.6 25.7 6.6 37.2 0l71.6-41c-15.4-2.4-30-7.4-43.3-14.6l-47 26.9L48.4 193 320 37.6l271.6 155.3-45.9 26.2c9.7 8.8 17.6 19.6 23.2 31.7l54.2-31zM160 448c0 8.8 7.2 16 16 16H464c8.8 0 16-7.2 16-16V317.4l-48-27.5V416H208V289.9l-48 27.5V448z"/></svg>
+            Scholar</a>
+          <a class="icon-btn" href="https://dblp.org/pid/127/4008.html" target="_blank" rel="noopener">
+            <img class="dblp-icon" src="img/dblp.svg" alt="">
+            DBLP</a>
         </div>
       </div>
-      <div id="menubar">
-        <ul id="menu">
-          <!-- put class="selected" in the li tag for the selected page - to highlight which page you're on -->
-          <li><a href="index.html">About</a></li>
-          <li><a href="publications.html">Publication</a></li>
-	  <li><a href="teaching.html">Teaching</a></li>
-	  <li><a href="blog.html" target="_blank">Blog &amp; News</a></li>
-        </ul>
-      </div>
     </div>
-    <div id="content_header"></div>
-    <div id="site_content">
-      <div class="mainpage-section" id="content">
-      <br /><h2>About Me</h2>
-        <table>
-         <tr>
-          <td> <p> <a target="_blank"><img src="img/me2.jpg" alt=":-)" height="150" width="150" style="border-radius:50%"/></a> </p></td>
-          <td style="text-align:justify"><p> I am an Assistant Professor and a <a href="https://wasp-sweden.org/">WASP</a> faculty, at the School of Electrical Engineering and Computer Science at KTH Royal Institute of Technology in Stockholm, Sweden.  Prior to this, I was a Visiting Assistant Professor at Stanford University and a Research Group Leader at the Helmholtz Center for Information Security (CISPA), where I was previously a PostDoc. I did my PhD in computer science at the School of Computer Science and Communication at KTH Royal Institute of Technology. </p>
-          <p>My research interests include security of systems software, formal methods and program logics, interactive theorem proving, machine code analysis, and applied machine learning.</p>
-          </td>
-         </tr>  
-        </table>
-      </div>
-<!-- Contact Information & Blog Preview (Split Horizontally) -->
-      <div class="mainpage-section" id="content">
-        <table width="100%">
-          <tr>
-            <!-- Left: Contact Info -->
-            <td width="50%" valign="top">
-              <h3>Contact Information</h3>
-              <table class="preview-card">
-                <tr>
-                  <td>Email:</td>
-                  <td><img src="img/email.png" alt=":-)" height="14" width="160" /></td>
-                </tr>
-                <tr>
-                  <td>Phone:</td>
-                  <td>+46-701667438</td>
-                </tr>
-                <tr>
-                  <td>Address:</td>
-                  <td>Teknikringen 33, 11428 Stockholm, Sweden</td>
-                </tr>
-                <tr>
-                  <td>Find me on:</td>
-                  <td>
-                    <a href="https://www.linkedin.com/in/hnnemati"><i class="fab fa-linkedin fa-2x"></i></a>
-                    <a href="https://github.com/hnemati"><i class="fab fa-github fa-2x"></i></a>
-                  </td>
-                </tr>
-              </table>
-            </td>
 
-           <!-- Right: Blog Preview -->
-            <td width="50%" valign="top">
-              <h3>Latest Posts</h3>
-		  <div class="preview-card">
-		    <p><i class="fas fa-newspaper"></i> <span id="post-preview">Loading latest post...</span></p>
-		    <a id="post-link" href="blog.html" target="_blank">Read More</a>
-		  </div>
-            </td>
-          </tr>
-        </table>
+    <div class="card">
+      <h2>About Me</h2>
+      <p style="text-align: justify;">
+        I am an Assistant Professor and a <a href="https://wasp-sweden.org/">WASP</a> faculty at the
+        School of Electrical Engineering and Computer Science at
+        <a href="https://www.kth.se/en">KTH Royal Institute of Technology</a> in Stockholm, Sweden.
+        Prior to this, I was a Visiting Assistant Professor at Stanford University and a Research
+        Group Leader at the Helmholtz Center for Information Security (CISPA), where I was previously
+        a PostDoc. I did my PhD in computer science at the School of Computer Science and
+        Communication at KTH Royal Institute of Technology.
+      </p>
+      <h3>Research Interests</h3>
+      <ul class="chips">
+        <li>Security of systems software</li>
+        <li>Formal methods &amp; program logics</li>
+        <li>Interactive theorem proving</li>
+        <li>Machine code analysis</li>
+        <li>Microarchitectural security</li>
+        <li>Applied machine learning</li>
+      </ul>
+    </div>
+
+    <div class="two-col">
+      <section class="card">
+        <h3>Contact</h3>
+        <ul class="contact-list">
+          <li><span class="label">Email</span>
+              <span class="email-chip"><img src="img/email.png" alt="email address" height="14"></span></li>
+          <li><span class="label">Phone</span> <span>+46&#8209;701667438</span></li>
+          <li><span class="label">Office</span> <span>Teknikringen 33, 114&nbsp;28 Stockholm, Sweden</span></li>
+          <li><span class="label">Post</span> <span>KTH EECS, 100&nbsp;44 Stockholm, Sweden</span></li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h3>Latest News</h3>
+        <div id="news-preview" data-limit="2"><p class="no-results">Loading…</p></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- =========================== PUBLICATIONS =========================== -->
+  <section class="section" id="publications">
+    <div class="section-head">
+      <h2>Publications</h2>
+      <div class="ext-links">
+        <a class="icon-btn" href="https://dblp.org/pid/127/4008.html" target="_blank" rel="noopener">
+          <img class="dblp-icon" src="img/dblp.svg" alt="">
+          DBLP</a>
+        <a class="icon-btn" href="https://scholar.google.com/citations?user=E9nMgpgAAAAJ" target="_blank" rel="noopener">
+          <svg viewBox="0 0 640 512"><path d="M623.1 136.9L522.4 194.5c4.4 12.4 6.8 25.8 6.8 39.7 0 .6 0 1.2 0 1.8l100.3-57.4c8.5-4.9 13.7-13.9 13.7-23.7s-5.2-18.8-13.7-23.7L338.6 4.7c-11.5-6.6-25.7-6.6-37.2 0L13.7 169.3C5.2 174.2 0 183.2 0 193s5.2 18.8 13.7 23.7l288 164.7c11.5 6.6 25.7 6.6 37.2 0l71.6-41c-15.4-2.4-30-7.4-43.3-14.6l-47 26.9L48.4 193 320 37.6l271.6 155.3-45.9 26.2c9.7 8.8 17.6 19.6 23.2 31.7l54.2-31zM160 448c0 8.8 7.2 16 16 16H464c8.8 0 16-7.2 16-16V317.4l-48-27.5V416H208V289.9l-48 27.5V448z"/></svg>
+          Scholar</a>
       </div>
     </div>
-    <div id="content_footer"></div>
-    <div id="footer">
-      <p> This is  a personal webpage.</p>
+
+    <div id="pub-list"><p class="no-results">Loading publications…</p></div>
+    <a class="to-top" href="#top">Back to top ↑</a>
+  </section>
+
+  <!-- ============================= TEACHING ============================= -->
+  <section class="section" id="teaching">
+    <div class="section-head">
+      <h2>Teaching</h2>
     </div>
-    <p>&nbsp;</p>
-  </div>
+    <div class="card">
+      <ul class="course-list">
+        <li>
+          <span class="course-name"><a href="https://www.kth.se/student/kurser/kurs/EP2780">Digital Forensics and Incident Response (EP2780)</a></span>
+          <span class="course-term">Fall 2024 · KTH Royal Institute of Technology</span>
+        </li>
+        <li>
+          <span class="course-name"><a href="https://cms.cispa.saarland/fms/">Formal Methods in Security</a></span>
+          <span class="course-term">Fall 2020–2023 · CISPA / Saarland University</span>
+        </li>
+        <li>
+          <span class="course-name"><a href="https://cispa.de/en/news-and-events/events-archive/2020/digital-cispa-summer-school-2020">Validation of Abstract Side-Channel Models</a></span>
+          <span class="course-term">Spring 2020 · CISPA / Saarland University</span>
+        </li>
+        <li>
+          <span class="course-name"><a href="https://cms.cispa.saarland/sem_accountability/">Accountability in Theory and Practice</a></span>
+          <span class="course-term">Spring 2019 · CISPA / Saarland University</span>
+        </li>
+      </ul>
+    </div>
+    <a class="to-top" href="#top">Back to top ↑</a>
+  </section>
+
+  <!-- =============================== NEWS =============================== -->
+  <section class="section" id="news">
+    <div class="section-head">
+      <h2>News</h2>
+      <div class="ext-links">
+        <a class="icon-btn" href="https://www.linkedin.com/in/hnnemati" target="_blank" rel="noopener">
+          <svg viewBox="0 0 448 512"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg>
+          Follow on LinkedIn</a>
+      </div>
+      <p class="lead">Announcements, new papers, and open positions in the group.</p>
+    </div>
+    <div id="news-list"><p class="no-results">Loading news…</p></div>
+    <a class="to-top" href="#top">Back to top ↑</a>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">Personal webpage of Hamed Nemati · KTH Royal Institute of Technology</div>
+</footer>
+
 </body>
 </html>
