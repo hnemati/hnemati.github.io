@@ -274,11 +274,16 @@ main.container { padding-top: 2.25rem; padding-bottom: 3rem; }
 }
 
 /* the two cards stretch to a common height so the row reads as one block */
-/* The contact card carries the long office address; the extra sliver of
-   width is what keeps "Teknikringen 33, 114 28 Stockholm, Sweden" on one
-   line, together with the narrower label column below. */
-.two-col { display: grid; grid-template-columns: 1.06fr .94fr; gap: 1.5rem; }
-.two-col > .card { display: flex; flex-direction: column; margin-bottom: 0; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+/* These two sit side by side at half width, so they take tighter side padding
+   than a full-width card. That is also what keeps the office address on one
+   line without having to steal width from the news card beside it. */
+.two-col > .card {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0;
+  padding: 1.35rem 1.15rem;
+}
 /* Collapse to one column while the contact card is still wide enough for
    the office address; below roughly 60rem the two-column form would force
    that line to wrap. */
