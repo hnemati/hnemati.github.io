@@ -37,7 +37,7 @@ PAGES = ["index.html", "publications.html", "tools/editor.html"]
 PUB_YEARS, PUB_MIN = 3, 8
 # publications.html is a real page now (it carries the full list); the other
 # two are still redirect stubs that keep old inbound URLs working.
-REDIRECTS = {"teaching.html": "teaching", "blog.html": "news"}
+REDIRECTS = {"teaching.html": "teaching", "blog.html": "news", "positions.html": "news"}
 
 results = []
 
@@ -188,7 +188,7 @@ def main():
         pub_src = (ROOT / "publications.html").read_text()
         check("publications.html is a real page, not a redirect stub",
               'http-equiv="refresh"' not in pub_src and "noindex" not in pub_src)
-        check("no page still links to the removed positions page",
+        check("no page links to the positions page, which is only a redirect now",
               not any("positions.html" in d for d in doms.values()))
 
         # ---------------- editor publish flow, GitHub stubbed ----------------
