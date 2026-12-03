@@ -274,18 +274,24 @@ main.container { padding-top: 2.25rem; padding-bottom: 3rem; }
 }
 
 /* the two cards stretch to a common height so the row reads as one block */
-.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+/* The contact card carries the long office address; the extra sliver of
+   width is what keeps "Teknikringen 33, 114 28 Stockholm, Sweden" on one
+   line, together with the narrower label column below. */
+.two-col { display: grid; grid-template-columns: 1.06fr .94fr; gap: 1.5rem; }
 .two-col > .card { display: flex; flex-direction: column; margin-bottom: 0; }
-@media (max-width: 47rem) { .two-col { grid-template-columns: 1fr; } }
+/* Collapse to one column while the contact card is still wide enough for
+   the office address; below roughly 60rem the two-column form would force
+   that line to wrap. */
+@media (max-width: 60rem) { .two-col { grid-template-columns: 1fr; } }
 
 .contact-list { list-style: none; padding: 0; margin: 0; }
 .contact-list li {
   display: flex;
-  gap: .65rem;
+  gap: .5rem;
   align-items: baseline;
   padding: .3rem 0;
 }
-.contact-list .label { color: var(--text-muted); min-width: 4.5rem; font-size: .88rem; }
+.contact-list .label { color: var(--text-muted); min-width: 3rem; font-size: .88rem; }
 
 /* Latest-news preview at the top of the page: fills its card so the
    "All news" link sits on the bottom edge, level with the contact card. */
