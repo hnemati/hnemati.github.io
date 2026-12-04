@@ -278,12 +278,20 @@ main.container { padding-top: 2.25rem; padding-bottom: 3rem; }
 /* These two sit side by side at half width, so they take tighter side padding
    than a full-width card. That is also what keeps the office address on one
    line without having to steal width from the news card beside it. */
-.two-col > .card {
+.two-col > .card,
+.col-stack > .card {
   display: flex;
   flex-direction: column;
   margin-bottom: 0;
   padding: 1.35rem 1.15rem;
 }
+/* Contact and the group sit as two separate cards in the left column, so the
+   column keeps its half width and the office address stays on one line. The
+   news card beside them stretches to the height of the pair. */
+.col-stack { display: flex; flex-direction: column; gap: 1.5rem; }
+/* The pair is as tall as the news card beside it, so give the slack to the
+   lower card and the two columns end on the same line. */
+.col-stack > .card:last-child { flex: 1; }
 /* Collapse to one column while the contact card is still wide enough for
    the office address; below roughly 60rem the two-column form would force
    that line to wrap. */
@@ -297,6 +305,9 @@ main.container { padding-top: 2.25rem; padding-bottom: 3rem; }
   padding: .3rem 0;
 }
 .contact-list .label { color: var(--text-muted); min-width: 3rem; font-size: .88rem; }
+
+.group-blurb { margin: 0; font-size: .92rem; color: var(--text-muted); text-align: justify; }
+.group-blurb + .social-row { margin-top: .8rem; }
 
 /* Latest-news preview at the top of the page: fills its card so the
    "All news" link sits on the bottom edge, level with the contact card. */
@@ -316,7 +327,7 @@ main.container { padding-top: 2.25rem; padding-bottom: 3rem; }
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
-.news-preview-item p { margin: 0; font-size: .92rem; }
+.news-preview-item p { margin: 0; font-size: .92rem; text-align: justify; }
 .more-link { display: inline-block; margin-top: .5rem; font-weight: 500; font-size: .9rem; }
 
 /* --------------------------------------------------------------------------

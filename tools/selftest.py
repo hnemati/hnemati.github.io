@@ -180,6 +180,27 @@ def main():
         check("nav links point at in-page anchors",
               idx.count('class="site-nav"') == 1 and 'href="#publications"' in idx)
 
+        # Contact and the SAFE group are two separate cards stacked in the left
+        # column, with the news card beside them. Stacked rather than three
+        # across, so the column keeps the width the office address needs.
+        # Everything from the column wrapper up to the card that holds the news
+        # heading, so the news card's own opening tag is not counted.
+        news_open = idx.rindex('<section class="card"', 0, idx.index("<h3>Latest News"))
+        stack = idx[idx.index('class="col-stack"'):news_open]
+        check("contact and the group are two cards in one column",
+              idx.count('class="col-stack"') == 1 and
+              stack.count('<section class="card"') == 2,
+              str(stack.count('<section class="card"')) + " cards before the news card")
+        check("the group card is no longer a divided half",
+              "card-split" not in idx and
+              "card-split" not in (ROOT / "style" / "main.css").read_text())
+        split = idx.split("<h3>Research Group</h3>", 1)[-1].split("</section>", 1)[0]
+        for frag, label in (("", "front page"), ("#people", "people"), ("#join", "open positions")):
+            check(f"the group half links to the {label}",
+                  f'href="https://kth-safe.github.io/{frag}"' in split)
+        check("the group half names the group",
+              "SAFE" in split and "KTH EECS" in split)
+
         print("\nOld URLs still work")
         for page, anchor in REDIRECTS.items():
             txt = (ROOT / page).read_text()
